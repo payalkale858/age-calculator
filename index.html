@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2 id="typing-heading"></h2>
+
+    </div>
+
+    <div class="age-calculator">
+        <h2>Add Your Age... </h2>
+        <input type="date" id="birthDate">
+        <button onclick="calculateAge()">Calculate Age</button>
+
+        <div class="age-result" id="ageResult">
+            <div><span id="years">0</span><small>Years</small></div>
+            <div><span id="months">0</span><small>Months</small></div>
+            <div><span id="days">0</span><small>Days</small></div>
+            <div><span id="hours">0</span><small>Hours</small></div>
+            <div><span id="minutes">0</span><small>Minutes</small></div>
+            <div><span id="seconds">0</span><small>Seconds</small></div>
+        </div>
+    </div>
+
+    <script>
+        let timer;
+
+        function calculateAge() {
+            const birthDateInput = document.getElementById("birthDate").value;
+
+            if (!birthDateInput) {
+                alert("Please select your date of birth");
+                return;
+            }
+
+            const birthDate = new Date(birthDateInput);
+            const now = new Date();
+
+            if (birthDate > now) {
+                alert("Date of birth cannot be in the future");
+                return;
+            }
+
+            clearInterval(timer);
+            updateAge(birthDate);
+            timer = setInterval(() => updateAge(birthDate), 1000);
+        }
+
+        function updateAge(birthDate) {
+            const now = new Date();
+            let diff = now - birthDate;
+
+            const totalSeconds = Math.floor(diff / 1000);
+            const seconds = totalSeconds % 60;
+
+            const totalMinutes = Math.floor(totalSeconds / 60);
+            const minutes = totalMinutes % 60;
+
+            const totalHours = Math.floor(totalMinutes / 60);
+            const hours = totalHours % 24;
+
+            const totalDays = Math.floor(totalHours / 24);
+
+            const years = Math.floor(totalDays / 365);
+            const months = Math.floor((totalDays % 365) / 30);
+            const days = (totalDays % 365) % 30;
+
+            document.getElementById("years").innerText = years;
+            document.getElementById("months").innerText = months;
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = hours;
+            document.getElementById("minutes").innerText = minutes;
+            document.getElementById("seconds").innerText = seconds;
+        }
+        const headingText = "Exact Age Calculator";
+let i = 0;
+
+function typingEffect() {
+    if (i < headingText.length) {
+        document.getElementById("typing-heading").textContent += headingText.charAt(i);
+        i++;
+        setTimeout(typingEffect, 120); // typing speed
+    }
+}
+
+typingEffect();
+    </script>
+
+</body>
+</html>

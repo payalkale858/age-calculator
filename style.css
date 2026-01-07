@@ -1,0 +1,112 @@
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #2c3e50;
+    color: #ffffff;
+}
+
+/* Navbar */
+.navbar {
+    background: #121c26;
+    color: #ebe86a;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    text-align: center;
+    font-weight: 900;
+    padding: 14px;
+    letter-spacing: 1px;
+}
+
+/* Card */
+.age-calculator {
+    background: #121c26;
+    width: 400px;
+    margin: 70px auto;
+    padding: 25px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Heading */
+.age-calculator h2 {
+    margin-bottom: 18px;
+    color: #ebe86a;
+}
+
+/* Input */
+.age-calculator input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 14px;
+    border-radius: 6px;
+    border: 1px solid #3b4a59;
+    background: #2c3e50;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.age-calculator input:focus {
+    outline: none;
+    border-color: #ebe86a;
+}
+
+/* Button */
+.age-calculator button {
+    width: 100%;
+    font-weight: 600;
+    padding: 10px;
+    background: #ebe86a;
+    color: #121c26;
+    border: none;
+    cursor: pointer;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: background 0.3s ease;
+}
+
+.age-calculator button:hover {
+    background: #afad29;
+}
+
+/* Result */
+.age-result {
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 15px;
+}
+.age-result {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.age-result div {
+    background: #2c3e50;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.age-result span {
+    display: block;
+    font-size: 20px;
+    font-weight: bold;
+    color: #ebe86a;
+}
+
+.age-result small {
+    font-size: 12px;
+    color: #ccc;
+}
+#typing-heading::after {
+    content: "|";
+    margin-left: 5px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+}
